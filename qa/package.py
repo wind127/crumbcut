@@ -2,13 +2,18 @@
 import argparse
 import hashlib
 import io
+import json
 from pathlib import Path
+import re
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
+if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?", VERSION):
+    raise ValueError("Expected a numeric release version with an optional prerelease suffix.")
 WEB = "CrumbCut-Web.zip"
 TAP = "CrumbCut-TapTap-Test.zip"
-KIT = "CrumbCut-1.0.0.zip"
+KIT = f"CrumbCut-{VERSION}.zip"
 # Include only the files meant for players, reviewers and developers.
 KIT_FILES = (
     ".gitignore", ".gitattributes", "CHANGELOG.md",
@@ -47,9 +52,11 @@ def archive(files):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", "--output", "--out-dir", type=Path, default=ROOT / "release",
-                        help="Destination directory (default: release)")
-    dest = parser.parse_args().out.resolve()
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--out", "--output", "--out-dir", type=Path, help="Destination directory")
+    output.add_argument("directory", type=Path, nargs="?", help="Destination directory")
+    args = parser.parse_args()
+    dest = (args.out or args.directory or ROOT / "release" / f"v{VERSION}").resolve()
     if not (ROOT / "dist/index.html").is_file() or not (ROOT / "tap/test/index.html").is_file():
         parser.error("Missing build output. Run npm run build first.")
     files = {name: (ROOT / name).read_bytes() for name in KIT_FILES}

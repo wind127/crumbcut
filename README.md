@@ -27,12 +27,12 @@
 npm ci
 npm test
 npm run test:live
-npm run package -- --out release/v1.0.0
+npm run package
 ```
 
 `npm test` 检查本地网页与 TapTap 模拟回调。`npm run test:live` 会访问公开网站，跑完两局同题挑战，拦截分享操作以核对链接。可用环境变量 `CRUMBCUT_URL` 指定其他部署地址。
 
-打包命令输出三个 ZIP 和 `SHA256SUMS.txt`。如输出目录中已有内容不同的同名文件，请换用新目录。可从[私有发布页](https://github.com/wind127/crumbcut/releases/tag/v1.0.0)下载，也可从完整包 `CrumbCut-1.0.0.zip` 解压获得源码、素材和两个独立游戏包。
+打包命令按 `package.json` 的版本号将三个 ZIP 和 `SHA256SUMS.txt` 写入 `release/v1.0.0/`。如果输出目录已有内容不同的同名文件，可用 `npm run package -- release/check` 换用新目录。也可从[私有发布页](https://github.com/wind127/crumbcut/releases/tag/v1.0.0)下载，完整包 `CrumbCut-1.0.0.zip` 含源码、素材和两个独立游戏包。
 
 在根目录运行 `node qa/covers.cjs`、`node qa/invite.cjs` 和 `node qa/trailer.cjs` 可分别生成封面、挑战海报和视频，输出到 `qa/results/`。视频还需要支持 H.264 和 AAC 的 FFmpeg，可用环境变量 `FFMPEG_PATH` 指定可执行文件。二维码矩阵 `qa/qr.json` 对应当前公开挑战地址，更换域名时需要重新生成并核对。
 
