@@ -1,18 +1,31 @@
-# 分你一半  /  Crumb Cut
+# 分你一半 · Crumb Cut
 
-[公开试玩](https://crumb-cut-cats.savory-toad-2430.chatgpt.site)　·　[挑战视频中的 96.19 分](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh#CC2601-9619)
+**一块被咬过的曲奇，两只等着开饭的猫。只划一条直线，你能让它们各吃到一半吗？**
 
-2026 年 12 月 13 日发布的公开网页只包含普通版游戏。未发帖、未提交赛事或平台审核、未开通收款或真实广告。没有经过真实流量或收入测试。
+**[马上切一盘](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh)** · [挑战 96.19 分](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh#CC2601-9619) · [17 秒实机预告](press/分你一半-竖屏实机.mp4) · [Play in English](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=en)
 
-## 先玩一局
+[![橘猫和黑猫等着分曲奇，点击进入网页版](press/covers/CrumbCut-zh-1920x1080.jpg)](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh)
 
-打开公开链接或双击 `dist/index.html`，按住并拖动一条直线，松开后按整盘点心面积计分。支持触摸、鼠标、键盘。方向键左右移动、上下旋转，空格切分或继续。每盘得分是较小一份所占百分数的两倍，五盘平均分满分 100。精度基于 840 × 840 像素的图形遮罩，浏览器的边缘绘制可能导致微小差异。
+## 看着挺公平，松手才知道
 
-左上角可换题、输入六位挑战码或进入三颗心的无尽模式。结算时可以存战绩卡、通过系统分享或复制挑战文案，亦可同机再战。公开链接末尾可带 `#CC2601-9619`，前六位决定题目，后面是目标分乘 100。分数供娱乐比较，未做服务端验证。嵌入外部平台或离线玩时，另附公开链接和挑战码。游戏仅在本机保存语言、声音和最高分，清理站点数据可能丢失。
+用手指或鼠标拖出一条线，松开就能看到两只猫各分了多少。按整盘点心的面积算分，**小份占比翻倍就是本盘得分**。比如下图这刀分成 57.12% 和 42.88%，只能拿 85.76 分。五盘取平均，满分 100。
+
+<p align="center">
+  <img src="press/实机1-曲奇.png" width="49%" alt="第一盘，右上角缺了一口的曲奇">
+  <img src="press/实机2-分食.png" width="49%" alt="松手后两只猫分到 57.12% 和 42.88%，得 85.76 分">
+</p>
+
+- **同题比一比**　打开[预告片里的五盘](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh#CC2601-9619)，或在左上角输入 `CC2601`。结算后可保存[战绩卡](press/战绩卡-CC2601.png)、复制挑战文案、分享给朋友或同机再战。[手机扫码挑战](press/扫码挑战-CC2601.png)
+- **一直玩下去**　左上角可以换题，也能进三颗心的无尽模式。用键盘时，左右键平移，上下键旋转，按空格切分或继续。
+- **带去没网的地方**　[下载普通版 ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.0/CrumbCut-Web.zip)，解压后双击 `index.html`。已有源码可直接打开 [dist/index.html](dist/index.html)。
+
+分享链接里的 `#CC2601-9619` 包含六位题号和目标分乘以 100 的结果。嵌入其他平台或离线游玩时，请另外附上公开链接和挑战码。分数只供娱乐，未做服务端验证。计分基于 840 × 840 像素遮罩，不同浏览器绘制边缘时可能略有差异。语言、声音和最高分保存在本机，清理站点数据后可能丢失。
 
 ## 交付内容
 
-- `press/首发手册.md` 给出可直接使用的视频配文、首轮测试目标及平台要求。`press` 内含 17 秒竖版实机预告、同题二维码海报、战绩卡、实机截图及六张中英文封面。视频用自动化指针操作录制，演示成绩 96.19 分，触点提示、配乐和部分音效为后期制作。
+2026 年 12 月 13 日发布的公开网页只包含普通版游戏。未发帖、未提交赛事或平台审核、未开通收款或真实广告。没有经过真实流量或收入测试。
+
+- `press/首发手册.md` 给出可直接使用的视频配文、首轮测试目标及平台要求。`press` 内含 17 秒竖版实机预告、同题二维码海报、战绩卡、实机截图及六张中英文封面。[下载 MP4](https://github.com/wind127/crumbcut/raw/refs/heads/main/press/分你一半-竖屏实机.mp4)。视频用自动化指针操作录制，演示成绩 96.19 分，触点提示、配乐和部分音效为后期制作。
 - `CrumbCut-Web.zip` 只有根目录入口，无广告，适合普通静态托管、网页游戏发行测试。其他平台需要单独审核。
 - `CrumbCut-TapTap-Test.zip` 仅用于 TapTap H5 开发版联调。只有宿主具备对应能力时才出现自选广告换肤入口。见 `tap/联调说明.md`。不用于无广告赛事。
 - `src` 为独立源码，点心和猫的绘图、声音合成、切分、计分、交互均在本地执行。使用 OpenAI Codex 辅助生成。未引入第三方图像文件、外部脚本或统计服务。网站托管平台可能有自身的访问日志。
@@ -32,7 +45,7 @@ npm run package
 
 `npm test` 检查本地网页与 TapTap 模拟回调。`npm run test:live` 会访问公开网站，跑完两局同题挑战，拦截分享操作以核对链接。可用环境变量 `CRUMBCUT_URL` 指定其他部署地址。
 
-打包命令按 `package.json` 的版本号将三个 ZIP 和 `SHA256SUMS.txt` 写入 `release/v1.0.0/`。如果输出目录已有内容不同的同名文件，可用 `npm run package -- release/check` 换用新目录。也可从[私有发布页](https://github.com/wind127/crumbcut/releases/tag/v1.0.0)下载，完整包 `CrumbCut-1.0.0.zip` 含源码、素材和两个独立游戏包。
+打包命令按 `package.json` 的版本号将三个 ZIP 和 `SHA256SUMS.txt` 写入 `release/v1.0.0/`。如果输出目录已有内容不同的同名文件，可用 `npm run package -- release/check` 换用新目录。也可从[GitHub 发布页](https://github.com/wind127/crumbcut/releases/tag/v1.0.0)下载，完整包 `CrumbCut-1.0.0.zip` 含源码、素材和两个独立游戏包。
 
 在根目录运行 `node qa/covers.cjs`、`node qa/invite.cjs` 和 `node qa/trailer.cjs` 可分别生成封面、挑战海报和视频，输出到 `qa/results/`。视频还需要支持 H.264 和 AAC 的 FFmpeg，可用环境变量 `FFMPEG_PATH` 指定可执行文件。二维码矩阵 `qa/qr.json` 对应当前公开挑战地址，更换域名时需要重新生成并核对。
 
