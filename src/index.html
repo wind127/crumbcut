@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#bce4df">
+<title>分你一半 · Crumb Cut</title>
+<meta name="description" content="划一笔给两只猫平分点心。五盘过后，你能分得比朋友更准吗？ Drag to share five treats with two hungry cats.">
+<meta property="og:title" content="分你一半 · Crumb Cut">
+<meta property="og:description" content="给两只猫平分五盘点心。你能得几分？">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffbc51' stroke='%23573324' stroke-width='4' d='M39 4A29 29 0 1 0 60 32Q48 34 49 22Q34 24 39 4Z'/%3E%3Cg fill='%23723523'%3E%3Ccircle cx='21' cy='22' r='5'/%3E%3Ccircle cx='40' cy='41' r='6'/%3E%3Ccircle cx='17' cy='42' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color:#4e3028;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-weight:700;--c:#4e3028;--r:#e74c3e;--paper:#fffae9}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#c7ebe4;user-select:none;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+canvas#table{display:block;touch-action:none;width:100%;height:100%;outline:none}
+#controls{position:absolute;inset:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);pointer-events:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;transition:transform .1s;touch-action:manipulation}
+button:active{transform:translateY(3px)}
+:focus-visible{outline:3px solid #146969;outline-offset:4px}
+.hot{position:absolute;pointer-events:auto;background:transparent;color:transparent;border-radius:40px;padding:0}
+dialog{color:inherit;background:var(--paper);width:min(calc(100vw - 28px),402px);max-height:94dvh;overflow:auto;margin:auto;border:3px solid var(--c);border-radius:26px;padding:23px 22px;box-shadow:0 6px 0 var(--c),0 20px 64px #36201240;text-align:center}
+dialog::backdrop{background:#172e32a1;backdrop-filter:blur(4px)}
+dialog h2{margin:3px 24px 16px;font-size:23px;font-weight:900;line-height:1.2}
+dialog p{font-size:16px;text-align:left;line-height:1.55;margin:12px 2px}
+dialog .note{font-size:12px;opacity:.82;font-weight:600;text-align:center}
+.x{position:absolute;top:10px;right:10px;background:transparent;font-size:26px;line-height:34px;width:34px;padding:0}
+.btn{padding:10px 12px;background:#fffdf5;min-height:43px;border:2px solid var(--c);box-shadow:0 3px 0 var(--c);border-radius:15px;font-weight:800;width:100%;font-size:14px}
+.primary{color:white;background:var(--r);text-shadow:0 1px #9c3026}
+.line{display:flex;gap:9px;margin-top:12px;align-items:center}
+.line>*{min-width:0;flex:1}
+.line>input{flex:1.4;height:44px;border-radius:14px;border:2px solid #876451;background:white;width:100%;text-align:center;text-transform:uppercase;letter-spacing:1.5px;user-select:auto}
+.hint{display:block;min-height:1.2em;font-size:12px;color:#a6352a;margin:7px auto}
+.sep{border-top:2px dashed #d4baa2;margin:19px 0 15px}
+.stat{display:flex;justify-content:space-between;color:#8e5844;font-size:13px;margin:10px 0}
+.poster{display:block;width:auto;max-width:100%;height:auto;max-height:min(55dvh,480px);margin:auto;border-radius:14px;user-select:auto}
+dialog:has(.poster){padding-top:16px}
+dialog:has(.poster) .x{top:5px;right:2px;background:var(--paper);border-radius:50%}
+#notice{position:fixed;bottom:7vh;left:50%;transform:translateX(-50%);background:#44291feb;color:white;padding:12px 20px;border-radius:20px;font-size:14px;text-align:center;max-width:90vw;width:max-content;pointer-events:none;z-index:10}
+#read{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-height:520px){dialog{padding:15px 20px}dialog h2{font-size:19px;margin-bottom:8px}.poster{max-height:48dvh}.line{margin-top:8px}.btn{padding:7px;min-height:34px}}
+</style>
+</head>
+<body>
+<canvas id="table" role="application" aria-label="分你一半" tabindex="0"></canvas>
+<nav id="controls"></nav>
+<div id="read" role="status" aria-live="polite"></div>
+<dialog id="panel" aria-label="Menu"></dialog>
+<div id="notice" hidden></div>
+<script src="cats.js"></script>
+<script src="foods.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

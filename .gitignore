@@ -1,0 +1,28 @@
+# Local dependencies and generated releases
+node_modules/
+/release/
+/tap/test/
+/dist/*
+!/dist/index.html
+
+# Sites has a separate deployment checkout and history.
+/sites/
+/.openai/
+/.env
+/.env.*
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+__pycache__/
+
+# Only keep the scripts and fixed QR matrix needed for tests and media.
+/qa/*
+!/qa/verify.cjs
+!/qa/duel.cjs
+!/qa/package.py
+!/qa/covers.cjs
+!/qa/trailer.cjs
+!/qa/invite.cjs
+!/qa/qr.json

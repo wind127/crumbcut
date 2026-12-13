@@ -1,0 +1,14 @@
+{
+  "name": "crumb-cut",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs && node tap/build.cjs",
+    "test": "npm run build && node qa/verify.cjs && node tap/verify.cjs",
+    "test:live": "node qa/duel.cjs",
+    "package": "npm run build && python qa/package.py"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

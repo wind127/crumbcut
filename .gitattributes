@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Keep the released site's exact bytes, including its original line endings.
+src/game.js -text
+dist/index.html -text
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.zip binary
