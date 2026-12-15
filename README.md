@@ -24,13 +24,15 @@
 
 ## 一键部署
 
-[下载普通版 ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.0/CrumbCut-Web.zip)，解压后双击 `index.html`。已有源码可直接打开 `dist/index.html`。要放在自己的网站上，只需把这个文件放进静态站点的根目录。
-
 **一键部署 Prompt** · 复制给本机 AI 助手
 
 ```text
-在本机下载 https://github.com/wind127/crumbcut 的 dist/index.html，离线打开，试切一盘并确认显示分数。
+按 https://github.com/wind127/crumbcut 的 README「一键部署」安装普通版，保留本机纪录，给我固定入口和同题分享方法。
 ```
+
+1. [下载普通版 ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.0/CrumbCut-Web.zip)，解压到个人主目录的 `Apps/crumbcut/`。包内的 `index.html` 已含全部画面、声音和玩法，双击就能玩。已有源码也可直接使用 `dist/index.html`。
+2. 以后用同一浏览器的普通窗口打开原文件。语言、声音与最高分存于浏览器，清理数据后可能丢失。已有安装沿用原位置，更新前先备份。用独立浏览器配置验证重开后保留设置，交付入口文件的完整路径。
+3. **和朋友比**　离线时保存战绩卡，把六位题号和[网页版](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh)一起分享。想用自己的域名时，经授权将 `index.html` 放到静态站点根目录，在线打开后再复制挑战链接。
 
 ## 交付内容
 
