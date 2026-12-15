@@ -1,14 +1,16 @@
 # 分你一半 · Crumb Cut
 
-**一块被咬过的曲奇，两只等着开饭的猫。只划一条直线，你能让它们各吃到一半吗？**
+**右上角被咬掉一口的曲奇，你还会从正中间切吗？**
 
-**[马上切一盘](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh)** · [挑战 96.19 分](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh#CC2601-9619) · [17 秒实机预告](press/分你一半-竖屏实机.mp4) · [Play in English](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=en)
+把这道题发给总说「我切得最准」的朋友。两只猫、一盘点心，只能划一条直线。松手就公布各自吃到的百分比。**五盘下来，谁最接近五五分？** 一部手机可以轮流玩，两地也能用同一个题号比。
 
-[![橘猫和黑猫等着分曲奇，点击进入网页版](press/covers/CrumbCut-zh-1920x1080.jpg)](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh)
+**[马上切一盘](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh)** · [挑战 96.19 分](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh#CC2601-9619) · [17 秒实机预告](press/分你一半-竖屏实机.mp4) · [一键部署](#一键部署) · [Play in English](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=en)
+
+[![橘猫和黑猫等着分曲奇，点击挑战 CC2601 同题五盘](press/covers/CrumbCut-zh-1920x1080.jpg)](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh#CC2601-9619)
 
 ## 看着挺公平，松手才知道
 
-用手指或鼠标拖出一条线，松开就能看到两只猫各分了多少。按整盘点心的面积算分，**小份占比翻倍就是本盘得分**。比如下图这刀分成 57.12% 和 42.88%，只能拿 85.76 分。五盘取平均，满分 100。
+用手指或鼠标拖出一条线。先看左图，想好这一刀从哪儿下手，再看右图。**小份占比翻倍就是本盘得分**。示例里橘猫分到 57.12%，黑猫只有 42.88%，这刀拿到 85.76 分。五盘取平均，满分 100。
 
 <p align="center">
   <img src="press/实机1-曲奇.png" width="49%" alt="第一盘，右上角缺了一口的曲奇">
@@ -16,10 +18,19 @@
 </p>
 
 - **同题比一比**　打开[预告片里的五盘](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh#CC2601-9619)，或在左上角输入 `CC2601`。结算后可保存[战绩卡](press/战绩卡-CC2601.png)、复制挑战文案、分享给朋友或同机再战。[手机扫码挑战](press/扫码挑战-CC2601.png)
-- **一直玩下去**　左上角可以换题，也能进三颗心的无尽模式。用键盘时，左右键平移，上下键旋转，按空格切分或继续。
-- **带去没网的地方**　[下载普通版 ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.0/CrumbCut-Web.zip)，解压后双击 `index.html`。已有源码可直接打开 [dist/index.html](dist/index.html)。
+- **一直玩下去**　左上角可以换题，也能进三颗心的无尽模式。用键盘时，先按方向键调出切线，左右平移，上下旋转，再按空格切分或继续。
 
 分享链接里的 `#CC2601-9619` 包含六位题号和目标分乘以 100 的结果。嵌入其他平台或离线游玩时，请另外附上公开链接和挑战码。分数只供娱乐，未做服务端验证。计分基于 840 × 840 像素遮罩，不同浏览器绘制边缘时可能略有差异。语言、声音和最高分保存在本机，清理站点数据后可能丢失。
+
+## 一键部署
+
+[下载普通版 ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.0/CrumbCut-Web.zip)，解压后双击 `index.html`。已有源码可直接打开 `dist/index.html`。要放在自己的网站上，只需把这个文件放进静态站点的根目录。
+
+**一键部署 Prompt** · 复制给本机 AI 助手
+
+```text
+在本机下载 https://github.com/wind127/crumbcut 的 dist/index.html，离线打开，试切一盘并确认显示分数。
+```
 
 ## 交付内容
 
