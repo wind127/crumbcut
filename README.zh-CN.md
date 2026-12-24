@@ -2,7 +2,9 @@
 
 **右上角被咬掉一口的曲奇，你还会从正中间切吗？**
 
-[English](README.md) · **[马上切一盘](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh)** · [挑战 96.19 分](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh#CC2601-9619) · [17 秒实机预告](press/分你一半-竖屏实机.mp4) · [一键部署](#一键部署) · [Play in English](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=en)
+[English](README.md) · **简体中文** · **[马上切一盘](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh)** · [挑战 96.19 分](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh#CC2601-9619) · [17 秒实机预告](press/分你一半-竖屏实机.mp4) · [一键部署](#一键部署) · [Play in English](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=en)
+
+![mode](https://img.shields.io/badge/mode-offline--first-007f72?style=flat-square) [![play](https://img.shields.io/badge/play-Live%20Game-2b7a4b?style=flat-square)](https://crumb-cut-cats.savory-toad-2430.chatgpt.site/?lang=zh) [![release](https://img.shields.io/badge/release-v1.0.0-3265bc?style=flat-square)](https://github.com/wind127/crumbcut/releases/tag/v1.0.0)
 
 把这道题发给总说「我切得最准」的朋友。两只猫、一盘点心，只能划一条直线。松手就公布各自吃到的百分比。**五盘下来，谁最接近五五分？** 一部手机可以轮流玩，两地也能用同一个题号比。
 
