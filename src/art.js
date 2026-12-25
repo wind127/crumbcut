@@ -8,9 +8,10 @@ function shape(c,fill,stroke,w=2){
 function rect(c,x,y,w,h,r,col,border,lw=2){c.beginPath();c.roundRect(x,y,w,h,r);shape(c,col,border,lw)}
 function dot(c,x,y,r,col,border,lw){c.beginPath();c.arc(x,y,r,0,tau);shape(c,col,border,lw)}
 function line(c,x,y,u,v,col,w){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);shape(c,null,col,w)}
-function label(c,text,x,y,size,col=ink,weight=900,w=null){
- c.save();c.textBaseline='middle';c.textAlign='center';c.fillStyle=col;c.font=weight+' '+size+'px "Trebuchet MS","Arial Rounded MT Bold","Microsoft YaHei",Arial,sans-serif';
- if(w)c.fillText(text,x,y,w);else c.fillText(text,x,y);c.restore()
+function label(c,text,x,y,size,col=ink,weight=900,w=null,halo=null,haloW=5){
+ c.save();c.textBaseline='middle';c.textAlign='center';c.lineJoin='round';c.font=weight+' '+size+'px "SF Pro Rounded","Trebuchet MS","Arial Rounded MT Bold","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif';
+ if(halo){c.strokeStyle=halo;c.lineWidth=haloW;if(w)c.strokeText(text,x,y,w);else c.strokeText(text,x,y)}
+ c.fillStyle=col;if(w)c.fillText(text,x,y,w);else c.fillText(text,x,y);c.restore()
 }
 function spark(c,x,y,r,color='#ffda66',edge=ink){
  c.save();c.translate(x,y);c.beginPath();c.moveTo(0,-r);for(let i=0;i<4;i++){c.quadraticCurveTo(.24*r,-.16*r,r,0);c.rotate(Math.PI/2)}shape(c,color,edge,r*.12);c.restore()
@@ -25,7 +26,7 @@ function paw(c,x,y,s,color,angle=0){
 function title(c,x,y,size,english){
  c.save();c.translate(x,y);c.scale(size,size);c.lineJoin='round';c.lineCap='round';
  const word=english?'Crumb Cut':'分你一半',n=word.length,space=english?39:71;
- c.font='1000 '+(english?60:72)+'px "Arial Rounded MT Bold","Arial Black","Microsoft YaHei",sans-serif';c.textAlign='center';c.textBaseline='middle';
+ c.font='1000 '+(english?60:72)+'px "Arial Rounded MT Bold","SF Pro Rounded","PingFang SC","Microsoft YaHei UI","Arial Black","Microsoft YaHei",sans-serif';c.textAlign='center';c.textBaseline='middle';
  const offsets=english?[-143,-103,-63,-14,31,50,82,121,153]:[-110,-37,37,110];
  for(let layer=0;layer<6;layer++){
   for(let i=0;i<n;i++){
