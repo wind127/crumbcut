@@ -23,7 +23,8 @@ const hash=s=>{let h=2166136261;for(let x of s)h=Math.imul(h^x.charCodeAt(0),167
 const N=840;
 function surface(w,h=w,read=false){let a=document.createElement('canvas');a.width=w;a.height=h;return [a,a.getContext('2d',{willReadFrequently:read})]}
 const [pastry,p]=surface(N,N,true),[background,bg]=surface(1);
-let W,H,L,dpi,buttons=[],play,round,code,history,stage,aim,pointer,cut,particles=[],ids,entered,life,mode,goal,perfection,seed,noticeId,keyAim,bounds;
+let W,H,L,dpi,buttons=[],play,round,code,history,stage,aim,pointer,cut,particles=[],ids,entered,life,mode,goal,perfection,seed,noticeId,keyAim,bounds,hoverId=null,activeId=null;
+const dirty=()=>{lastFrame=-1};
 function toast(msg){$('notice').textContent=msg;$('notice').hidden=false;clearTimeout(noticeId);noticeId=setTimeout(()=>$('notice').hidden=true,2100);read.textContent=msg}
 function say(msg){read.textContent=msg}
 const display=v=>v.toFixed(2);
@@ -138,41 +139,58 @@ function sync(){
  const list=[['menu',m?u:Math.max(72*s,u+40*s),v,m?b:126*s,b,t('挑战菜单','Play')],['sound',W-u,v,b,b,on?t('静音','Mute'):t('开启声音','Sound on')],['help',W-u-b*1.25,v,b,b,t('玩法','Help')],['lang',m?u+b*1.25:W-u-b*2.5,v,b,b,t('English','中文')]];
  if(stage==='cut')list.push(['next',x,bottom+10*s,(m?192:214)*s,(m?52:57)*s,nextText()]);
  buttons=list;nav.replaceChildren();
+ if(!list.some(([k])=>k===hoverId))hoverId=null;
+ if(!list.some(([k])=>k===activeId))activeId=null;
  for(const [k,x0,y0,w,h,a]of list){
   const el=document.createElement('button');el.className='hot';el.id=k;el.title=a;el.setAttribute('aria-label',a);
   el.style.cssText='left:'+(x0-w/2)+'px;top:'+(y0-h/2)+'px;width:'+w+'px;height:'+h+'px';
-  el.onclick=()=>action(k);nav.appendChild(el)
+  el.onpointerenter=()=>{hoverId=k;dirty()};
+  el.onpointerleave=()=>{if(hoverId===k)hoverId=null;if(activeId===k)activeId=null;dirty()};
+  el.onpointerdown=()=>{activeId=k;dirty()};
+  el.onpointerup=el.onpointercancel=()=>{if(activeId===k){activeId=null;dirty()}};
+  el.onblur=()=>{if(hoverId===k)hoverId=null;if(activeId===k)activeId=null;dirty()};
+  el.onclick=()=>{activeId=null;dirty();action(k)};nav.appendChild(el)
  }
+ dirty()
 }
 function button([k,x,y,w,h,title]){
- const s=h/50;c.save();c.translate(x,y);c.scale(s,s);const u=w/s;
- rect(c,-u/2,-22,u,50,26,ink,ink,2.5);rect(c,-u/2,-25,u,49,26,k==='next'?red:paper,ink,2.7);
+ const s=h/50,isHot=hoverId===k,isDown=activeId===k,dy=isDown?2.8:(isHot&&motion?-1:0);
+ c.save();c.translate(x,y);c.scale(s,s);const u=w/s;
+ rect(c,-u/2,-21,u,49,25,ink,ink,2.5);
+ c.translate(0,dy);
+ const fill=k==='next'?(isHot?'#f4614f':red):(isHot?'#fffdf6':paper);
+ rect(c,-u/2,-25,u,49,25,fill,ink,2.7);
+ c.save();c.beginPath();c.roundRect(-u/2+2,-23,u-4,45,23);c.clip();
+ rect(c,-u/2+4,-23,u-8,12,10,k==='next'?'#ffffff38':'#ffffff96');
+ c.restore();
  if(k==='menu'){
-  const off=u>60?-u/2+26:0;for(let j=-1;j<=1;j++)line(c,off-9,j*7,off+9,j*7,ink,3.4);if(u>60)label(c,t('挑战','Play'),15,0,19);
+  const off=u>60?-u/2+26:0;for(let j=-1;j<=1;j++)line(c,off-9,j*6.6,off+9,j*6.6,ink,3.2);if(u>60)label(c,t('挑战','Play'),15,0,19);
  }else if(k==='sound'){
   c.beginPath();c.moveTo(-12,-5);c.lineTo(-6,-5);c.lineTo(1,-11);c.lineTo(1,10);c.lineTo(-6,5);c.lineTo(-12,5);c.closePath();shape(c,ink,ink,2);
   if(on){for(const r of [8,13]){c.beginPath();c.arc(0,0,r,-.74,.74);shape(c,null,ink,2.5)}}
   else {line(c,5,-4,13,4,ink,2.8);line(c,5,4,13,-4,ink,2.8)}
  }else if(k==='next'){
-  label(c,title,0,0,21,'#fff9e8')
- }else label(c,k==='lang'?t('EN','中'):'?',0,0,k==='lang'?18:27);
+  label(c,title,0,1.4,21,'#9d2d20');label(c,title,0,-0.2,21,'#fffdf6')
+ }else label(c,k==='lang'?t('EN','中'):'?',0,0,k==='lang'?18:26);
  c.restore()
 }
-function progress(){
+function progress(ti){
  const {x,y,r,portrait:m,s,top}=L;
  const pos=m?top+60*s:top+73*s;
  c.save();c.translate(x,pos);c.scale(s,s);
- const full=mode==='five',w=full?236:206;
- rect(c,-w/2,-17,w,35,18,'#3a665f25');rect(c,-w/2,-20,w,36,18,paper,ink,2.3);
+ const full=mode==='five',w=full?252:212;
+ rect(c,-w/2,-16,w,36,18,'#2c5b5526');rect(c,-w/2,-20,w,36,18,paper,ink,2.3);
+ rect(c,-w/2+5,-18,w-10,9,6,'#ffffff8c');
  if(full){
- label(c,en?'Plate '+(round+1)+' / 5':'第 '+(round+1)+' / 5 盘',-61,-1,17);
+ label(c,en?'Plate '+(round+1)+' / 5':'第 '+(round+1)+' / 5 盘',-66,-1,16.5);
  for(let j=0;j<5;j++){
-  const xx=-2+j*24;
-  dot(c,xx,-2,7.6,j<round?teal:j===round?red:'#ecddc0',j<=round?ink:'#bc9d7f',1.8);
-  if(j<round){line(c,xx-3,-2,xx,1,paper,1.6);line(c,xx,1,xx+4,-5,paper,1.6)}
-  else if(j===round)dot(c,xx-2,-4,2,'#fff6d6')
+  const xx=4+j*23.5;
+  if(j===round&&motion){const p=.5+.5*Math.sin(ti*3.5);dot(c,xx,-2,10.2+p*1.4,'#ed554328')}
+  dot(c,xx,-2,7.6,j<round?teal:j===round?red:'#ede0c7',j<=round?ink:'#bea082',1.8);
+  if(j<round){line(c,xx-3,-2,xx,1,paper,1.7);line(c,xx,1,xx+4,-5,paper,1.7)}
+  else if(j===round)dot(c,xx-2,-4.2,2.1,'#fff8dc')
  }
- }else{label(c,t('第 '+(round+1)+' 盘','Plate '+(round+1)),-46,-1,16);for(let j=0;j<3;j++)heart(c,22+j*27,-1,20,j<life?red:'#d3c7b4',0)}
+ }else{label(c,t('第 '+(round+1)+' 盘','Plate '+(round+1)),-48,-1,16);for(let j=0;j<3;j++)heart(c,24+j*27,-1,20,j<life?red:'#d3c7b4',0)}
  c.restore()
 }
 function friend(side,time){
@@ -183,13 +201,15 @@ function friend(side,time){
  const jump=motion?(isCut?Math.sin(Math.min(1,(time-cut.time)*2.2)*Math.PI)*(mood==='lose'?-8:19):Math.sin(time*2.2+side)*3):0;
  c.save();c.translate(xx,yy);c.scale(q,q);
  c.beginPath();c.ellipse(0,89,97,16,0,0,tau);shape(c,'#437f7036');
- rect(c,-83,55,166,87,30,'#896450',ink,4);rect(c,-83,52,166,84,29,side?'#dde4ff':'#ffe294',ink,4);
- label(c,isCut?(pct/100).toFixed(2)+'%':side?t('芝麻','Sesame'):t('橘子','Ginger'),0,108,isCut?32:27,ink,900,148);
+ if(mood==='perfect')rect(c,-89,46,178,99,34,'#ffd85a70');
+ rect(c,-83,55,166,87,30,'#7b5544',ink,4);rect(c,-83,52,166,84,29,side?'#dde4ff':'#ffe294',ink,4);
+ rect(c,-75,56,150,15,10,'#ffffff66');
+ label(c,isCut?(pct/100).toFixed(2)+'%':side?t('芝麻','Sesame'):t('橘子','Ginger'),0,109,isCut?32:27,ink,900,148);
  cat(c,0,-3-jump,111,side,mood,motion?time:1);
  if(!m){
  const word=isCut?(mood==='perfect'?t('刚刚好！','Just right!'):mood==='win'?t('赚到啦！','Yum!'):t('我的呢…','Mine…')):side?t('要公平哦','Be fair!'):t('一猫一半','Half each!');
  const ww=158;const ay=-152+(motion?Math.sin(time*2.3+side)*3:0);
- c.save();c.translate(0,ay);c.rotate(side?.055:-.06);rect(c,-ww/2,-25,ww,50,22,paper,ink,3.3);
+ c.save();c.translate(0,ay);c.rotate(side?.055:-.06);rect(c,-ww/2,-22,ww,50,22,'#2c5b551c');rect(c,-ww/2,-25,ww,50,22,paper,ink,3.3);
  c.beginPath();c.moveTo(-12,23);c.lineTo(2,37);c.lineTo(10,23);shape(c,paper,ink,3.1);line(c,-10,23,8,23,paper,3.5);label(c,word,0,0,22,ink,900,ww-16);c.restore()
  }
  if(mood==='perfect'||mood==='win'||!isCut&&side===0)heart(c,side?95:-97,-89-jump,27,red,side?.25:-.29);
@@ -210,6 +230,11 @@ function snack(ti){
   c.save();c.translate(z*nx*f*.128,z*ny*f*.128);c.rotate(z*f*.044);c.rotate(angle);
   c.beginPath();c.rect(z===1?k:-2,-2,z===1?2-k:k+2,4);c.clip();c.rotate(-angle);
   c.shadowColor='#82451948';c.shadowBlur=size*.025*dpi;c.shadowOffsetY=size*.04*dpi;c.drawImage(pastry,-1,-1,2,2);c.restore()
+ }
+ if(motion&&ti-cut.time<.28){
+  const g=1-(ti-cut.time)/.28;
+  c.save();c.translate(nx*k,ny*k);c.rotate(angle);c.globalAlpha=g*.85;
+  line(c,0,-1.05,0,1.05,'#fffdf2',.035*g+.01);c.restore()
  }
  if(motion&&ti-cut.time<1.5){
  for(const it of particles){const k=(ti-cut.time)/it.l;if(k>=1||k<0)continue;c.globalAlpha=1-k*k;dot(c,it.dx*k,it.dy*k+1.29*k*k,it.r,it.col,ink,.003)}
@@ -232,7 +257,7 @@ function guideline(dir,alpha=1,hand=null){
 }
 function render(ti){
  if(!L)return;const {x,y,r,s,portrait:m,top,bottom}=L;
- c.drawImage(background,0,0,W,H);title(c,x,top,s*(m?(en?.46:.51):1),en);progress();
+ c.drawImage(background,0,0,W,H);title(c,x,top,s*(m?(en?.46:.51):1),en);progress(ti);
  friend(0,ti);friend(1,ti);snack(ti);
  if(aim){const d=direction(aim.a,aim.b);if(d)guideline(d);else dot(c,aim.x,aim.y,7*s,red,paper,2*s)}
  else if(keyAim)guideline(keyAim);
@@ -242,11 +267,28 @@ function render(ti){
  c.save();c.translate(x,bottom);c.scale(s,s);
  if(!cut){
  const msg=instruction(),wide=m?376:504;
- label(c,msg,0,-9,m?22:27,ink,900,wide);
+ label(c,msg,0,-10,m?22:26.5,ink,900,wide,'#e6f6efdd',6);
  const cap=goal!==null?t('好友的分数 ','Beat ')+display(goal):mode==='endless'?t('偏差超限会失去一颗心','Miss the target and lose a heart'):t('按住拖动，松手切分','Drag to aim, release to cut');
- label(c,cap,0,m?21:26,m?15:17,'#316962',800,wide);
+ c.font='800 '+(m?14.5:16)+'px "SF Pro Rounded","Trebuchet MS","PingFang SC","Microsoft YaHei UI",sans-serif';
+ const pw=Math.min(wide,c.measureText(cap).width+28),py=m?22:26;
+ rect(c,-pw/2,py-14,pw,28,14,'#fffbf0cc','#4b2e2726',1.4);
+ label(c,cap,0,py+.5,m?14.5:16,'#24665f',800,pw-16);
  }else{
-  const msg=resultText()+(mode==='five'?'   '+display(cut.points)+t(' 分',' pts'):'');label(c,msg,0,m?-30:-33,m?21:23,ink,900,m?398:510)
+  const verdict=resultText(),cy=m?-35:-39;
+  if(mode==='five'){
+   const pts=display(cut.points)+t(' 分',' pts'),fz=m?20:22,pfz=m?16.5:18;
+   c.font='900 '+fz+'px "SF Pro Rounded","Trebuchet MS","PingFang SC","Microsoft YaHei UI",sans-serif';
+   const vw=Math.min(m?248:320,c.measureText(verdict).width);
+   c.font='900 '+pfz+'px "SF Pro Rounded","Trebuchet MS","PingFang SC","Microsoft YaHei UI",sans-serif';
+   const bw=c.measureText(pts).width+22,gap=10,tot=vw+gap+bw,sx=-tot/2;
+   label(c,verdict,sx+vw/2,cy,fz,ink,900,vw+4,'#e6f6efdd',5.5);
+   const bx=sx+vw+gap,pillFill=cut.err<=1?'#ffe58f':paper,pillText=cut.err<=1?ink:red;
+   rect(c,bx,cy-13,bw,28,14,'#2c5b5524');
+   rect(c,bx,cy-15,bw,28,14,pillFill,ink,2);
+   label(c,pts,bx+bw/2,cy-.5,pfz,pillText,900,bw-12);
+  }else{
+   label(c,verdict,0,cy,m?20:22,cut.won?ink:'#a63024',900,m?398:510,'#e6f6efdd',5.5)
+  }
  }
  c.restore();buttons.forEach(button)
 }
@@ -288,18 +330,18 @@ function openPanel(html,kind){
  panel.dataset.kind=kind;$('close').onclick=()=>panel.close();
  if(!panel.open)panel.showModal();
 }
-const btn=(id,word,p=false)=>'<button class="btn '+(p?'primary':'')+'" id="'+id+'">'+word+'</button>';
+const btn=(id,word,variant='')=>'<button class="btn'+(variant?' '+variant:'')+'" id="'+id+'">'+word+'</button>';
 function help(){
- openPanel('<h2>'+t('一猫一半','How to play')+'</h2><p>'+
- t('按住屏幕或鼠标，拖出一条直线。松手后，沿虚线把整盘点心分给两只猫。空白不算面积，最后一盘的两块点心一起算。','Drag to aim a line. Release to split the plate. Only the food counts, even when two snacks share a plate.')+'</p><p>'+
- t('小份的面积百分比乘 2 就是本盘得分。分成 48% 和 52% 能得 96 分。五盘取平均，满分 100。','The smaller percentage counts twice. A 48 / 52 split earns 96 points. Average five plates for a score out of 100.')+'</p><p>'+
- t('在左上角「挑战」里输入朋友的挑战码，或试试只有三颗心的无尽模式。','Open the menu to enter a friend’s six-character code or try Endless with three lives.')+'</p><p class="note">'+
- t('键盘 ← → 平移，↑ ↓ 旋转，空格切分或继续。','Use ← → to move, ↑ ↓ to rotate and Space to split or continue.')+'</p>'+btn('back',t('知道啦','Got it'),true),'help');
+ openPanel('<h2>'+t('一猫一半','How to play')+'</h2><ol class="rules"><li><span class="step-num">1</span><span>'+
+ t('按住屏幕或鼠标，拖出一条直线。松手后，沿虚线把整盘点心分给两只猫。空白不算面积，最后一盘的两块点心一起算。','Drag to aim a line. Release to split the plate. Only the food counts, even when two snacks share a plate.')+'</span></li><li><span class="step-num">2</span><span>'+
+ t('小份的面积百分比乘 2 就是本盘得分。分成 48% 和 52% 能得 96 分。五盘取平均，满分 100。','The smaller percentage counts twice. A 48 / 52 split earns 96 points. Average five plates for a score out of 100.')+'</span></li><li><span class="step-num">3</span><span>'+
+ t('在左上角「挑战」里输入朋友的挑战码，或试试只有三颗心的无尽模式。','Open the menu to enter a friend’s six-character code or try Endless with three lives.')+'</span></li></ol><div class="kbd-bar"><kbd>←</kbd><kbd>→</kbd><span>'+
+ t('平移','Move')+'</span><kbd>↑</kbd><kbd>↓</kbd><span>'+t('旋转','Rotate')+'</span><kbd>'+t('空格','Space')+'</kbd><span>'+t('切分 / 继续','Split / Next')+'</span></div>'+btn('back',t('知道啦','Got it'),'primary'),'help');
  $('back').onclick=()=>panel.close()
 }
 function menu(){
- openPanel('<h2>'+t('点心挑战','Play a challenge')+'</h2><div class="stat"><span>'+desc()+'</span><b>#'+code+'</b></div><div class="stat"><span>'+t('五盘最高分','Best score')+' '+display(store('five')||0)+'</span><span>'+t('无尽过关','Endless wins')+' '+(store('endless')||0)+'</span></div>'+
- btn('resume',t('继续本局','Resume'),true)+'<div class="line">'+btn('daily',t('今日五盘','Daily five'))+btn('random',t('换一组','Shuffle'))+'</div><div class="line">'+btn('endless',t('无尽模式 · 三颗心','Endless · 3 lives'))+'</div><div class="sep"></div><form id="join"><label for="code">'+t('和朋友比同一组题','Match a friend’s challenge')+'</label><div class="line"><input id="code" required maxlength="6" placeholder="'+t('6 位挑战码','Code')+'" autocomplete="off" autocapitalize="characters">'+btn('start',t('开始','Join'),true)+'</div><span class="hint" id="error"></span></form><div class="note">'+t('选择其他挑战会重新开局。最高分仅保存在本机。','Starting a challenge resets this run. Records stay on this device.')+'</div>','menu');
+ openPanel('<h2>'+t('点心挑战','Play a challenge')+'</h2><div class="ticket"><div class="stat ticket-head"><span class="mode-tag">'+desc()+'</span><b class="code-chip">#'+code+'</b></div><div class="metrics"><div class="metric"><span>'+t('五盘最高分','Best score')+'</span><b>'+display(store('five')||0)+'</b></div><div class="metric"><span>'+t('无尽过关','Endless wins')+'</span><b>'+(store('endless')||0)+'</b></div></div></div>'+
+ btn('resume',t('继续本局','Resume'),'primary')+'<div class="line">'+btn('daily',t('今日五盘','Daily five'))+btn('random',t('换一组','Shuffle'))+'</div><div class="line">'+btn('endless',t('无尽模式 · 三颗心','Endless · 3 lives'))+'</div><div class="sep"></div><form id="join"><label class="join-label" for="code">'+t('和朋友比同一组题','Match a friend’s challenge')+'</label><div class="line"><input id="code" required maxlength="6" placeholder="'+t('6 位挑战码','Code')+'" autocomplete="off" autocapitalize="characters">'+btn('start',t('开始','Join'),'teal')+'</div><span class="hint" id="error"></span></form><div class="note">'+t('选择其他挑战会重新开局。最高分仅保存在本机。','Starting a challenge resets this run. Records stay on this device.')+'</div>','menu');
  $('resume').onclick=()=>panel.close();$('daily').onclick=()=>start(today());$('random').onclick=()=>start(fresh());$('endless').onclick=()=>start(fresh(),'endless');
  $('join').onsubmit=e=>{e.preventDefault();let k=$('code').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(k)){$('error').textContent=t('请输入 6 位数字或英文字母','Enter six letters or digits');return}start(k)}
 }
@@ -310,26 +352,36 @@ function poster(){
  const best=history.reduce((a,b)=>a.err<=b.err?a:b);
  const value=endless?history.length-3:score();
  cat(q,200,322,110,0,'perfect',1);cat(q,700,322,110,1,'perfect',1);
- label(q,endless?t('无尽过关','Endless wins'):t('五盘平均分','Average score'),450,264,29);
- label(q,endless?String(value):display(value),450,347,81,red,900,252);
+ label(q,endless?t('无尽过关','Endless wins'):t('五盘平均分','Average score'),450,262,28,'#7a5444',800);
+ label(q,endless?String(value):display(value),450,345,84,red,900,256);
  const tier=endless?t('今天也喂饱了猫','Happy cats'):value>=99?t('人形天平','Perfect balance'):value>=96?t('端水大师','Master of halves'):value>=90?t('公平饲养员','Fair feeder'):t('偏心也很可爱','A little lopsided');
  const compare=+display(value);
- label(q,goal===null?tier:t('好友 ','Friend ')+display(goal)+(compare>goal?t('  ·  赢了！','  ·  You win!'):compare===goal?t('  ·  平手','  ·  Tied'):t('  ·  再来！','  ·  Try again!')),450,464,37,ink,900,695);
- q.setLineDash([10,12]);line(q,107,518,793,518,'#c39c78',3);q.setLineDash([]);
+ const banner=goal===null?tier:t('好友 ','Friend ')+display(goal)+(compare>goal?t('  ·  赢了！','  ·  You win!'):compare===goal?t('  ·  平手','  ·  Tied'):t('  ·  再来！','  ·  Try again!'));
+ rect(q,190,432,520,58,29,'#f7edd6','#dfc9a6',2.5);
+ label(q,banner,450,462,34,ink,900,490);
+ q.setLineDash([10,12]);line(q,107,518,793,518,'#ceb191',3);q.setLineDash([]);
  const recent=history.slice(-5);
  recent.forEach((h,i)=>{
   const yy=570+i*74;
   food(q,h.food,156,yy,30,0,seed);if(h.group)label(q,'+',193,yy,24);
-  const left=h.bp/100;
-  rect(q,235,yy-10,385,20,10,'#9395cd');
-  if(left)rect(q,235,yy-10,385*left/100,20,10,'#f69a38');
+  const left=h.bp/100,splitX=235+385*left/100;
+  q.save();q.beginPath();q.roundRect(235,yy-11,385,22,11);q.clip();
+  q.fillStyle='#9195cf';q.fillRect(235,yy-11,385,22);
+  if(left>0){q.fillStyle='#f69a38';q.fillRect(235,yy-11,385*left/100,22)}
+  q.fillStyle='#ffffff42';q.fillRect(235,yy-11,385,7);
+  if(left>0&&left<100){q.fillStyle='#fffaf0';q.fillRect(splitX-1.2,yy-11,2.4,22)}
+  q.restore();
+  rect(q,235,yy-11,385,22,11,null,'#4b2e2736',2);
+  line(q,427.5,yy-17,427.5,yy+17,paper,6);
   line(q,427.5,yy-16,427.5,yy+16,ink,3);
-  label(q,display(left)+'%',702,yy,30,ink,800);
+  q.save();q.textBaseline='middle';q.textAlign='right';q.fillStyle=ink;
+  q.font='800 29px "SF Pro Rounded","Trebuchet MS","PingFang SC","Microsoft YaHei UI",sans-serif';
+  q.fillText(display(left)+'%',756,yy);q.restore();
  });
  if(endless&&recent.length<5)label(q,t('三颗心用完啦','Out of lives'),450,842,27,teal);
- label(q,t('橘子分到的面积  ·  最接近一半的一盘 ','Ginger’s share  ·  Closest split ')+display(best.bp/100)+'%',450,923,25,ink,700,695);
+ label(q,t('橘子分到的面积  ·  最接近一半的一盘 ','Ginger’s share  ·  Closest split ')+display(best.bp/100)+'%',450,923,24,'#6d493c',700,695);
  rect(q,109,961,682,68,29,'#ffe69d',ink,3);
- label(q,endless?t('你能坚持几盘？','Can you last longer?'):t('同题挑战码  ','Play this set  #')+code,450,996,37,ink);
+ label(q,endless?t('你能坚持几盘？','Can you last longer?'):t('同题挑战码  ','Play this set  #')+code,450,996,36,ink);
  return a.toDataURL('image/png')
 }
 function shareText(){
@@ -339,11 +391,11 @@ function shareText(){
  return msg
 }
 function results(){
- const src=poster();openPanel('<img class="poster" id="card" alt="'+t('挑战战绩卡','Challenge card')+'"><div class="line">'+btn('save',t('保存战绩图','Save card'))+btn('share',t('邀请朋友','Challenge'),true)+'</div><div class="line">'+btn('retry',t('同题再来','Replay'))+btn('again',t('换一组','Shuffle'))+'</div><div id="status" class="note" role="status" style="margin-top:11px">'+(perfection?t('刷新本机纪录！','New personal best!'):t('也可以长按图片保存','You can also hold the image to save it.'))+'</div>','results');
+ const src=poster();openPanel('<img class="poster" id="card" alt="'+t('挑战战绩卡','Challenge card')+'"><div class="line">'+btn('save',t('保存战绩图','Save card'))+btn('share',t('邀请朋友','Challenge'),'primary')+'</div><div class="line">'+btn('retry',t('同题再来','Replay'),'subtle')+btn('again',t('换一组','Shuffle'),'subtle')+'</div><div id="status" class="note" role="status" style="margin-top:11px">'+(perfection?t('刷新本机纪录！','New personal best!'):t('也可以长按图片保存','You can also hold the image to save it.'))+'</div>','results');
  $('card').src=src;
  if(mode==='five'){
   const local=document.createElement('div');local.className='line';
-  local.innerHTML=btn('pass',t('把手机递给朋友 · 挑战 '+display(score())+' 分','Pass & play · Beat '+display(score())));
+  local.innerHTML=btn('pass',t('把手机递给朋友 · 挑战 '+display(score())+' 分','Pass & play · Beat '+display(score())),'warm');
   $('status').before(local);$('pass').onclick=()=>start(code,'five',+display(score()))
  }
  $('retry').onclick=()=>start(code,mode,goal);$('again').onclick=()=>start(fresh(),mode);
