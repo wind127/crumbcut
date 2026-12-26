@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · **[Play now](https://wind127.github.io/crumbcut/?lang=en)** · [Beat 96.19](https://wind127.github.io/crumbcut/?lang=en#CC2601-9619) · [17-second trailer](press/分你一半-竖屏实机.mp4) · [Install offline](#install-offline) · [Play in Chinese](https://wind127.github.io/crumbcut/?lang=zh)
 
-![mode](https://img.shields.io/badge/mode-offline--first-007f72?style=flat-square) [![play](https://img.shields.io/badge/play-Live%20Game-2b7a4b?style=flat-square)](https://wind127.github.io/crumbcut/?lang=en) [![release](https://img.shields.io/badge/release-v1.0.0-3265bc?style=flat-square)](https://github.com/wind127/crumbcut/releases/tag/v1.0.0)
+![mode](https://img.shields.io/badge/mode-offline--first-007f72?style=flat-square) [![play](https://img.shields.io/badge/play-Live%20Game-2b7a4b?style=flat-square)](https://wind127.github.io/crumbcut/?lang=en) [![release](https://img.shields.io/badge/release-v1.0.0-3265bc?style=flat-square)](https://github.com/wind127/crumbcut/releases/tag/v1.0.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
 
 Send this to the friend who always insists they can cut perfectly equal slices. Two cats, one snack and one straight cut. Lift your finger to see each cat's share. **Who can get closest to 50/50 over five rounds?** Take turns on one phone or play the same challenge from different places.
 
