@@ -1,40 +1,34 @@
 # Crumb Cut
 
-**Someone took a bite out of the top right corner of the cookie. Would you still cut straight down the middle?**
+**English** · [简体中文](README.zh-CN.md) · **[Beat 96.19](https://wind127.github.io/crumbcut/?lang=en#CC2601-9619)** · [17-second trailer](press/分你一半-竖屏实机.mp4) · [Play in Chinese](https://wind127.github.io/crumbcut/?lang=zh) · [Quick start](#quick-start)
 
-**English** · [简体中文](README.zh-CN.md) · **[Play now](https://wind127.github.io/crumbcut/?lang=en)** · [Beat 96.19](https://wind127.github.io/crumbcut/?lang=en#CC2601-9619) · [17-second trailer](press/分你一半-竖屏实机.mp4) · [Install offline](#install-offline) · [Play in Chinese](https://wind127.github.io/crumbcut/?lang=zh)
+**That cookie is missing a bite. Where would you cut it?** Challenge a friend to split five snacks between two cats with one straight line each. Take turns on one phone or send the same five puzzles to a friend and compare scores.
 
-![mode](https://img.shields.io/badge/mode-offline--first-007f72?style=flat-square) [![play](https://img.shields.io/badge/play-Live%20Game-2b7a4b?style=flat-square)](https://wind127.github.io/crumbcut/?lang=en) [![release](https://img.shields.io/badge/release-v1.0.0-3265bc?style=flat-square)](https://github.com/wind127/crumbcut/releases/tag/v1.0.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
+<p align="center">
+  <a href="https://wind127.github.io/crumbcut/?lang=en#CC2601-9619"><img src="press/实机1-曲奇.png" width="49%" alt="First round with a bite missing from the top right of the cookie"></a>
+  <a href="https://wind127.github.io/crumbcut/?lang=en#CC2601-9619"><img src="press/实机2-分食.png" width="49%" alt="The cats receive 57.12% and 42.88%, for a score of 85.76"></a>
+</p>
 
-Send this to the friend who always insists they can cut perfectly equal slices. Two cats, one snack and one straight cut. Lift your finger to see each cat's share. **Who can get closest to 50/50 over five rounds?** Take turns on one phone or play the same challenge from different places.
+## Quick start
 
-[![An orange cat and a black cat wait for a cookie. Play all five rounds of challenge CC2601.](press/covers/CrumbCut-en-1920x1080.jpg)](https://wind127.github.io/crumbcut/?lang=en#CC2601-9619)
+**One-line setup prompt** for a local AI assistant
+
+```text
+Install https://github.com/wind127/crumbcut offline without overwriting scores, verify challenge CC2601 and return the game path.
+```
+
+[Play CC2601](https://wind127.github.io/crumbcut/?lang=en#CC2601-9619). **Drag across the snack and release.** Both cats get a percentage and your first score appears. No account needed.
+
+**Offline** · [Download the standard ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.0/CrumbCut-Web.zip), extract it and open `index.html`. In a checkout, open `dist/index.html`. Keep the same file path and browser profile for saved scores. Back up before upgrading and test in a separate profile. To share offline results, send the scorecard, six-character ID and [web link](https://wind127.github.io/crumbcut/?lang=en).
 
 ## Looks fair. Ready to let go?
 
 Drag a line with your finger or mouse. Pick a cut in the first image before you look at the second. **Double the smaller percentage to get your score.** Here the orange cat gets 57.12% and the black cat gets 42.88%, earning you 85.76 points. Your final score is the average of five rounds, with a maximum of 100.
 
-<p align="center">
-  <img src="press/实机1-曲奇.png" width="49%" alt="First round with a bite missing from the top right of the cookie">
-  <img src="press/实机2-分食.png" width="49%" alt="The cats receive 57.12% and 42.88%, for a score of 85.76">
-</p>
-
 - **Challenge a friend.** Open [the five rounds from the trailer](https://wind127.github.io/crumbcut/?lang=en#CC2601-9619) or enter `CC2601` at the top left. Save your [scorecard](press/战绩卡-CC2601.png), copy the invitation, share it with friends or start a rematch on the same device. [Scan to play on mobile](press/扫码挑战-CC2601.png). The QR code opens the game in Chinese. Tap **EN** to switch to English.
 - **Keep playing.** Change the challenge at the top left or try endless mode with three hearts. On a keyboard, press an arrow key to bring up the cutting line. Left and right move it, up and down rotate it, and Space cuts or continues.
 
 The `#CC2601-9619` in a shared link encodes the six-character challenge ID and the target score multiplied by 100. When playing offline or in an embed, include the public URL and challenge ID separately. Scores are for fun and have no server verification. The game measures an 840 × 840 pixel mask, so small differences in how browsers draw edges may affect the result. Clearing site data can erase your language, sound settings and high score.
-
-## Install offline
-
-**Give this prompt to a local AI assistant.**
-
-```text
-Follow “Install offline” in the README at https://github.com/wind127/crumbcut to install the standard edition. Preserve my local scores. Show me where to launch it and how to share the same challenge.
-```
-
-1. [Download the standard ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.0/CrumbCut-Web.zip) and extract it to `Apps/crumbcut/` under your home directory. Double-click `index.html`. It contains the graphics, audio and game logic. From a source checkout, you can also open `dist/index.html`.
-2. Keep opening the original file in a regular window of the same browser. The browser stores your language, sound settings and high score. Clearing data may erase them. Back up an existing installation before updating in place. Use a separate browser profile to verify that settings survive reopening, then return the full path to the game.
-3. **Play against friends.** Offline, save the scorecard and share the six-character ID with the [web version](https://wind127.github.io/crumbcut/?lang=en). To use your own domain, place `index.html` at the root of an authorized static site and copy the challenge link from the live page.
 
 ## What's included
 
