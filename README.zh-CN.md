@@ -19,7 +19,7 @@
 
 [打开 CC2601](https://wind127.github.io/crumbcut/?lang=zh#CC2601-9619)，**按住拖过点心，松手切开**。两只猫各自分到的比例和第一盘得分会马上出现，无需注册。
 
-**离线玩**　[下载普通版 ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.0/CrumbCut-Web.zip)，解压后双击 `index.html`。已有源码可直接打开 `dist/index.html`。要保留纪录，继续用同一浏览器打开原文件。更新前先备份，另用独立浏览器配置试运行。离线比拼时把战绩卡、六位题号和[网页版入口](https://wind127.github.io/crumbcut/?lang=zh)一起发给朋友。
+**离线玩**　[下载普通版 ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.1/CrumbCut-Web.zip)，解压后双击 `index.html`。已有源码可直接打开 `dist/index.html`。要保留纪录，继续用同一浏览器打开原文件。更新前先备份，另用独立浏览器配置试运行。离线比拼时把战绩卡、六位题号和[网页版入口](https://wind127.github.io/crumbcut/?lang=zh)一起发给朋友。
 
 ## 看着挺公平，松手才知道
 
@@ -54,7 +54,7 @@ npm run package
 
 `npm test` 检查本地网页与 TapTap 模拟回调。`npm run test:live` 会访问公开网站，跑完两局同题挑战，拦截分享操作以核对链接。可用环境变量 `CRUMBCUT_URL` 指定其他部署地址。
 
-打包命令按 `package.json` 的版本号将三个 ZIP 和 `SHA256SUMS.txt` 写入 `release/v1.0.0/`。如果输出目录已有内容不同的同名文件，可用 `npm run package -- release/check` 换用新目录。也可从[GitHub 发布页](https://github.com/wind127/crumbcut/releases/tag/v1.0.0)下载，完整包 `CrumbCut-1.0.0.zip` 含源码、素材和两个独立游戏包。
+打包命令按 `package.json` 的版本号将三个 ZIP 和 `SHA256SUMS.txt` 写入 `release/v1.0.1/`。如果输出目录已有内容不同的同名文件，可用 `npm run package -- release/check` 换用新目录。也可从[GitHub 发布页](https://github.com/wind127/crumbcut/releases/tag/v1.0.1)下载，完整包 `CrumbCut-1.0.1.zip` 含源码、素材和两个独立游戏包。
 
 在根目录运行 `node qa/covers.cjs`、`node qa/invite.cjs` 和 `node qa/trailer.cjs` 可分别生成封面、挑战海报和视频，输出到 `qa/results/`。视频还需要支持 H.264 和 AAC 的 FFmpeg，可用环境变量 `FFMPEG_PATH` 指定可执行文件。二维码矩阵 `qa/qr.json` 对应当前公开挑战地址，更换域名时需要重新生成并核对。
 

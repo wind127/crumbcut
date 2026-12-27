@@ -19,7 +19,7 @@ Install https://github.com/wind127/crumbcut offline without overwriting scores, 
 
 [Play CC2601](https://wind127.github.io/crumbcut/?lang=en#CC2601-9619). **Drag across the snack and release.** Both cats get a percentage and your first score appears. No account needed.
 
-**Offline** · [Download the standard ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.0/CrumbCut-Web.zip), extract it and open `index.html`. In a checkout, open `dist/index.html`. Keep the same file path and browser profile for saved scores. Back up before upgrading and test in a separate profile. To share offline results, send the scorecard, six-character ID and [web link](https://wind127.github.io/crumbcut/?lang=en).
+**Offline** · [Download the standard ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.1/CrumbCut-Web.zip), extract it and open `index.html`. In a checkout, open `dist/index.html`. Keep the same file path and browser profile for saved scores. Back up before upgrading and test in a separate profile. To share offline results, send the scorecard, six-character ID and [web link](https://wind127.github.io/crumbcut/?lang=en).
 
 ## Looks fair. Ready to let go?
 
@@ -54,7 +54,7 @@ npm run package
 
 `npm test` checks the local game and simulated TapTap callbacks. `npm run test:live` opens the public site, plays two matches on the same challenge and intercepts sharing to check the URL. Set `CRUMBCUT_URL` to test a different deployment.
 
-The packaging command uses the version in `package.json` and writes three ZIPs and `SHA256SUMS.txt` to `release/v1.0.0/`. If files with the same names and different contents already exist, use `npm run package -- release/check` for a fresh directory. The [GitHub release](https://github.com/wind127/crumbcut/releases/tag/v1.0.0) also offers `CrumbCut-1.0.0.zip` with source, assets and both game packages.
+The packaging command uses the version in `package.json` and writes three ZIPs and `SHA256SUMS.txt` to `release/v1.0.1/`. If files with the same names and different contents already exist, use `npm run package -- release/check` for a fresh directory. The [GitHub release](https://github.com/wind127/crumbcut/releases/tag/v1.0.1) also offers `CrumbCut-1.0.1.zip` with source, assets and both game packages.
 
 Run `node qa/covers.cjs`, `node qa/invite.cjs` and `node qa/trailer.cjs` from the root to produce covers, the invitation poster and video in `qa/results/`. Video requires FFmpeg with H.264 and AAC support. Set `FFMPEG_PATH` to specify the executable. The QR matrix in `qa/qr.json` points to the current public challenge. Regenerate and verify it if the domain changes.
 

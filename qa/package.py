@@ -17,7 +17,7 @@ KIT = f"CrumbCut-{VERSION}.zip"
 # Include only the files meant for players, reviewers and developers.
 KIT_FILES = (
     ".gitignore", ".gitattributes", "CHANGELOG.md",
-    "README.md", "build.cjs", "package.json", "package-lock.json",
+    "README.md", "README.zh-CN.md", "LICENSE", "build.cjs", "package.json", "package-lock.json",
     "dist/index.html",
     "src/index.html", "src/game.js", "src/cats.js", "src/foods.js", "src/art.js",
     "qa/package.py", "qa/verify.cjs", "qa/duel.cjs",
