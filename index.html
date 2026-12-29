@@ -929,7 +929,18 @@ function layout(){
 function setSize(a,ctx){a.width=Math.round(W*dpi);a.height=Math.round(H*dpi);ctx.setTransform(dpi,0,0,dpi,0,0);ctx.lineJoin='round';ctx.lineCap='round'}
 function action(type){
  if(type==='next'){advance();return}
- if(type==='lang'){en=!en;store('english',en);sync()}
+ if(type==='lang'){
+  en=!en;store('english',en);
+  // An explicit link language takes precedence over local storage on reload.
+  if(params.has('lang')){
+   try{
+    const url=new URL(location.href);
+    url.searchParams.set('lang',en?'en':'zh');
+    window.history.replaceState(window.history.state,'',url);
+   }catch{} // Restricted embeds can still switch for the current game.
+  }
+  sync()
+ }
  if(type==='sound'){on=!on;store('sound',on);sync()}
  if(type==='menu')menu();
  if(type==='help')help();
