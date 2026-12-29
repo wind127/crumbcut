@@ -15,6 +15,21 @@ async function run(){
   return page;
  }
  try{
+  const languagePage=await localPage({});
+  await languagePage.goto(cpath+'?lang=en&source=invite#CC2601-9619');
+  assert.equal(await languagePage.locator('html').getAttribute('lang'),'en');
+  for(const lang of ['zh','en']){
+   await languagePage.click('#lang');
+   const expected=lang==='zh'?'zh-CN':'en';
+   assert.equal(await languagePage.locator('html').getAttribute('lang'),expected);
+   await languagePage.reload();
+   assert.equal(await languagePage.locator('html').getAttribute('lang'),expected);
+   const url=new URL(languagePage.url());
+   assert.equal(url.searchParams.get('source'),'invite');
+   assert.equal(url.hash,'#CC2601-9619');
+  }
+  await languagePage.close();
+  console.log('Language changes survive reload with the original challenge and extra parameters.');
   let p=await localPage({viewport:{width:432,height:768},deviceScaleFactor:2.5,acceptDownloads:true});
   await p.goto(cpath+'?lang=zh#CC2601');await p.waitForSelector('#menu');p.setDefaultTimeout(4500);
   async function click(id){await p.locator('#'+id).click()}
