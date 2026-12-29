@@ -28,6 +28,12 @@ async function run(){
    assert.equal(url.searchParams.get('source'),'invite');
    assert.equal(url.hash,'#CC2601-9619');
   }
+  await languagePage.evaluate(()=>{
+   localStorage.setItem('cc1.five',JSON.stringify('bad score'));
+   localStorage.setItem('cc1.endless',JSON.stringify(-2.5));
+  });
+  await languagePage.click('#menu');
+  assert.deepEqual(await languagePage.locator('.metric b').allTextContents(),['0.00','0']);
   await languagePage.close();
   console.log('Language changes survive reload with the original challenge and extra parameters.');
   let p=await localPage({viewport:{width:432,height:768},deviceScaleFactor:2.5,acceptDownloads:true});

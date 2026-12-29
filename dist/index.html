@@ -832,6 +832,11 @@ const dirty=()=>{lastFrame=-1};
 function toast(msg){$('notice').textContent=msg;$('notice').hidden=false;clearTimeout(noticeId);noticeId=setTimeout(()=>$('notice').hidden=true,2100);read.textContent=msg}
 function say(msg){read.textContent=msg}
 const display=v=>v.toFixed(2);
+function bestScore(mode){
+ const n=store(mode);
+ if(!Number.isFinite(n)||n<0)return 0;
+ return (mode==='five'?n<=100:Number.isSafeInteger(n))?n:0;
+}
 const score=()=>history.reduce((a,h)=>a+h.points,0)/Math.max(1,history.length);
 const desc=()=>mode==='endless'?t('无尽模式','Endless'):code===today()?t('今日挑战','Daily split'):t('同题挑战','Challenge');
 const tolerance=()=>Math.max(1.5,10-Math.floor(round/2)*.85);
@@ -892,7 +897,7 @@ function submit(dir){
  ping(290,0,.09,.1,.23);if(err<=3)chime(won);else ping(420,.13,.27,.06,.6);
  if(finished()){
   const value=mode==='five'?+display(score()):history.length-3;
-  const prev=store(mode)||0;perfection=value>prev;
+  const prev=bestScore(mode);perfection=value>prev;
   if(perfection)store(mode,value)
  }
  say(resultText()+' '+nextText());sync()
@@ -1155,7 +1160,7 @@ function help(){
  $('back').onclick=()=>panel.close()
 }
 function menu(){
- openPanel('<h2>'+t('点心挑战','Play a challenge')+'</h2><div class="ticket"><div class="stat ticket-head"><span class="mode-tag">'+desc()+'</span><b class="code-chip">#'+code+'</b></div><div class="metrics"><div class="metric"><span>'+t('五盘最高分','Best score')+'</span><b>'+display(store('five')||0)+'</b></div><div class="metric"><span>'+t('无尽过关','Endless wins')+'</span><b>'+(store('endless')||0)+'</b></div></div></div>'+
+ openPanel('<h2>'+t('点心挑战','Play a challenge')+'</h2><div class="ticket"><div class="stat ticket-head"><span class="mode-tag">'+desc()+'</span><b class="code-chip">#'+code+'</b></div><div class="metrics"><div class="metric"><span>'+t('五盘最高分','Best score')+'</span><b>'+display(bestScore('five'))+'</b></div><div class="metric"><span>'+t('无尽过关','Endless wins')+'</span><b>'+bestScore('endless')+'</b></div></div></div>'+
  btn('resume',t('继续本局','Resume'),'primary')+'<div class="line">'+btn('daily',t('今日五盘','Daily five'))+btn('random',t('换一组','Shuffle'))+'</div><div class="line">'+btn('endless',t('无尽模式 · 三颗心','Endless · 3 lives'))+'</div><div class="sep"></div><form id="join"><label class="join-label" for="code">'+t('和朋友比同一组题','Match a friend’s challenge')+'</label><div class="line"><input id="code" required maxlength="6" placeholder="'+t('6 位挑战码','Code')+'" autocomplete="off" autocapitalize="characters">'+btn('start',t('开始','Join'),'teal')+'</div><span class="hint" id="error"></span></form><div class="note">'+t('选择其他挑战会重新开局。最高分仅保存在本机。','Starting a challenge resets this run. Records stay on this device.')+'</div>','menu');
  $('resume').onclick=()=>panel.close();$('daily').onclick=()=>start(today());$('random').onclick=()=>start(fresh());$('endless').onclick=()=>start(fresh(),'endless');
  $('join').onsubmit=e=>{e.preventDefault();let k=$('code').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(k)){$('error').textContent=t('请输入 6 位数字或英文字母','Enter six letters or digits');return}start(k)}
