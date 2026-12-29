@@ -14,12 +14,17 @@
 **One-line setup prompt** for a local AI assistant
 
 ```text
-Install https://github.com/wind127/crumbcut offline without overwriting scores, verify challenge CC2601 and return the game path.
+Install https://github.com/wind127/crumbcut offline in a new folder, use a separate browser profile to open CC2601, verify the bite at the top right of the first cookie and a score after one cut, then return the local game path.
 ```
 
 [Play CC2601](https://wind127.github.io/crumbcut/?lang=en#CC2601-9619). **Drag across the snack and release.** Both cats get a percentage and your first score appears. No account needed.
 
-**Offline** · [Download the standard ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.1/CrumbCut-Web.zip), extract it and open `index.html`. In a checkout, open `dist/index.html`. Keep the same file path and browser profile for saved scores. Back up before upgrading and test in a separate profile. To share offline results, send the scorecard, six-character ID and [web link](https://wind127.github.io/crumbcut/?lang=en).
+**Offline** · [Download the standard ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.1/CrumbCut-Web.zip), extract it into a new folder and open `index.html`. In a checkout, open `dist/index.html`.
+
+1. Open the menu at the top left, enter **`CC2601`** and select **Join**. The first cookie has a bite missing at the top right.
+2. Drag a line across the cookie and release. Check both cats’ percentages and your score before moving on to the next plate.
+
+Keep the same file path and browser profile for saved scores. Back up before upgrading and test in a separate profile. To share offline results, send the scorecard, six-character ID and [web link](https://wind127.github.io/crumbcut/?lang=en).
 
 ## Looks fair. Ready to let go?
 
@@ -62,4 +67,4 @@ Run `node qa/covers.cjs`, `node qa/invite.cjs` and `node qa/trailer.cjs` from th
 
 - Desktop Edge and emulated mobile viewports covered mouse, touch, keyboard, portrait and landscape layouts, language switching, endless mode and invalid input.
 - Opening the link and entering CC2601 manually both scored 96.19 with the same input. The PNGs were byte-for-byte identical. Checks also covered the public page and first cut while signed out, and decoding the poster QR code.
-- TapTap tests used simulated callbacks. The WeChat browser, iOS Safari and TapTap on real devices remain untested. If the browser restricts native sharing, press and hold to save the scorecard and include the challenge ID.
+- TapTap tests used simulated callbacks. Testing on physical devices is still pending for iOS Safari, TapTap and the in-app browser in WeChat. If sharing is unavailable, press and hold to save the scorecard, then send it with the challenge ID.

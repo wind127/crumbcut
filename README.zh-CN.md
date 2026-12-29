@@ -14,12 +14,17 @@
 **一键部署 Prompt**　复制给本机 AI 助手。
 
 ```text
-在本机离线安装 https://github.com/wind127/crumbcut，保留原纪录，验证能打开 CC2601 并给我游戏路径。
+请将 https://github.com/wind127/crumbcut 离线安装到新目录，用独立浏览器配置打开 CC2601，核对首盘曲奇右上角的缺口和切开后的得分，再返回本机游戏路径。
 ```
 
 [打开 CC2601](https://wind127.github.io/crumbcut/?lang=zh#CC2601-9619)，**按住拖过点心，松手切开**。两只猫各自分到的比例和第一盘得分会马上出现，无需注册。
 
-**离线玩**　[下载普通版 ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.1/CrumbCut-Web.zip)，解压后双击 `index.html`。已有源码可直接打开 `dist/index.html`。要保留纪录，继续用同一浏览器打开原文件。更新前先备份，另用独立浏览器配置试运行。离线比拼时把战绩卡、六位题号和[网页版入口](https://wind127.github.io/crumbcut/?lang=zh)一起发给朋友。
+**离线玩**　[下载普通版 ZIP](https://github.com/wind127/crumbcut/releases/download/v1.0.1/CrumbCut-Web.zip)，解压到新目录后双击 `index.html`。已有源码可直接打开 `dist/index.html`。
+
+1. 点左上角菜单，输入 **`CC2601`**，点「开始」。首盘曲奇的右上角应有一块缺口。
+2. 按住拖过曲奇，松手切开。看到两只猫分到的比例和本盘得分后，再点「下一盘」。
+
+要保留纪录，继续用同一浏览器配置打开原路径下的文件。更新前先备份，另用独立浏览器配置试运行。离线比拼时把战绩卡、六位题号和[网页版入口](https://wind127.github.io/crumbcut/?lang=zh)一起发给朋友。
 
 ## 看着挺公平，松手才知道
 
